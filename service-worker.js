@@ -9,6 +9,8 @@ const API_TYPE = /json|xml|javascript|text\/plain|x-www-form-urlencoded|event-st
 const TEMPORARY_PARAM = /^(?:x-amz-.+|x-goog-(?:signature|expires)|expires?|expiry|exp|signature|sig|(?:.*[-_])?token)$/i;
 const HOOK_LABELS = { fetch: 'fetch', xhr: 'XMLHttpRequest', 'window.open': 'window.open', createObjectURL: 'createObjectURL' };
 
+const t = (key, value) => chrome.i18n.getMessage(key, value);
+
 const sessions = new Map();
 
 const newSession = () => ({
@@ -173,7 +175,7 @@ const buildResults = session => {
     if (!chain.length) continue;
     const candidate = locate(chain);
     if (chain.length >= candidate.chain.length) candidate.chain = chain;
-    candidate.sources.add('Rede');
+    candidate.sources.add(t('sourceNetwork'));
     candidate.time = Math.min(candidate.time, request.time);
     candidate.status = request.status || candidate.status;
     candidate.contentType = request.contentType || candidate.contentType;
@@ -205,7 +207,7 @@ const buildResults = session => {
     const urls = url === finalUrl ? [url] : [url, finalUrl];
     const candidate = locate(urls);
     if (candidate.chain.at(-1) !== finalUrl && !candidate.chain.includes(finalUrl)) candidate.chain.push(finalUrl);
-    candidate.sources.add('Download');
+    candidate.sources.add(t('sourceDownload'));
     candidate.time = Math.min(candidate.time, download.time);
     candidate.contentType ||= download.mime.toLowerCase();
     candidate.download = true;
@@ -213,7 +215,7 @@ const buildResults = session => {
 
   for (const item of session.statics) {
     const candidate = locate([item.url]);
-    candidate.sources.add(`Elemento (${item.source})`);
+    candidate.sources.add(t('sourceElement', item.source));
     candidate.time = Math.min(candidate.time, session.clickTime);
     candidate.filename ||= item.filename;
     candidate.marked ||= item.download;
@@ -223,7 +225,7 @@ const buildResults = session => {
   const hasFile = results.some(result => result.kind === 'file');
   return {
     candidates: results.slice(0, MAX_RESULTS).map(({ score, time, ...result }) => result),
-    notice: hasFile ? '' : 'Nenhum link direto de arquivo encontrado.'
+    notice: hasFile ? '' : t('noFileLink')
   };
 };
 
@@ -265,8 +267,8 @@ const toResult = candidate => {
 };
 
 const nameFromUrl = url => {
-  if (url.startsWith('blob:')) return 'Arquivo em memória';
-  if (url.startsWith('data:')) return 'Conteúdo embutido';
+  if (url.startsWith('blob:')) return t('fileInMemory');
+  if (url.startsWith('data:')) return t('embeddedContent');
   try {
     const parsed = new URL(url);
     const segment = parsed.pathname.split('/').filter(Boolean).pop();
@@ -279,18 +281,18 @@ const nameFromUrl = url => {
 const warningsFor = (candidate, url) => {
   const warnings = [];
   if (url.startsWith('blob:')) {
-    warnings.push('Link blob: só existe nesta página e enquanto ela estiver aberta.');
+    warnings.push(t('warningBlob'));
   } else if (url.startsWith('data:')) {
-    warnings.push(url.endsWith('…') ? 'Conteúdo data: muito longo, exibido incompleto.' : 'Link data: o conteúdo está embutido na URL, não há arquivo em servidor.');
+    warnings.push(t(url.endsWith('…') ? 'warningDataLong' : 'warningData'));
   } else {
     try {
       if ([...new URL(url).searchParams.keys()].some(key => TEMPORARY_PARAM.test(key))) {
-        warnings.push('URL temporária: pode expirar ou parar de funcionar.');
+        warnings.push(t('warningTemporary'));
       }
     } catch {}
   }
-  if (candidate.auth) warnings.push('Pode depender de sessão/login: houve resposta 401/403.');
-  else if (candidate.cookies) warnings.push('Pode depender de sessão/login: cookies envolvidos.');
+  if (candidate.auth) warnings.push(t('warningLogin'));
+  else if (candidate.cookies) warnings.push(t('warningCookies'));
   return warnings;
 };
 

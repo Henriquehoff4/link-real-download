@@ -1,0 +1,132 @@
+{
+  "languageTag": {
+    "message": "en",
+    "description": "Language of these texts, for screen readers."
+  },
+  "extensionName": {
+    "message": "Real Download Link"
+  },
+  "extensionDescription": {
+    "message": "Finds the real file address behind a download button."
+  },
+  "popupHelp": {
+    "message": "Click below, then click the page's download button."
+  },
+  "selectDownload": {
+    "message": "Select download"
+  },
+  "pageNotSupported": {
+    "message": "The extension cannot be used on this page."
+  },
+  "selectHint": {
+    "message": "Click the download button. ESC cancels."
+  },
+  "close": {
+    "message": "Close"
+  },
+  "analyzing": {
+    "message": "Checking the download"
+  },
+  "watchingTab": {
+    "message": "Watching this tab for $SECONDS$ seconds…",
+    "placeholders": {
+      "seconds": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "kindFile": {
+    "message": "File"
+  },
+  "kindNavigation": {
+    "message": "Navigation"
+  },
+  "kindApi": {
+    "message": "API"
+  },
+  "copyLink": {
+    "message": "Copy link"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyFailed": {
+    "message": "Could not copy"
+  },
+  "openLink": {
+    "message": "Open link"
+  },
+  "finalUrl": {
+    "message": "Final URL"
+  },
+  "redirectsOne": {
+    "message": "1 redirect"
+  },
+  "redirectsMany": {
+    "message": "$COUNT$ redirects",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "linksNone": {
+    "message": "No link found"
+  },
+  "linksOne": {
+    "message": "1 link found"
+  },
+  "linksMany": {
+    "message": "$COUNT$ links found",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "noFileLink": {
+    "message": "No direct file link found."
+  },
+  "sourceNetwork": {
+    "message": "Network"
+  },
+  "sourceDownload": {
+    "message": "Download"
+  },
+  "sourceElement": {
+    "message": "Element ($ATTRIBUTE$)",
+    "placeholders": {
+      "attribute": {
+        "content": "$1",
+        "example": "href"
+      }
+    }
+  },
+  "fileInMemory": {
+    "message": "File in memory"
+  },
+  "embeddedContent": {
+    "message": "Embedded content"
+  },
+  "warningBlob": {
+    "message": "Blob link: it only exists on this page, and only while the page is open."
+  },
+  "warningDataLong": {
+    "message": "The data: content is too long and is shown incomplete."
+  },
+  "warningData": {
+    "message": "Data link: the content is inside the URL itself, there is no file on a server."
+  },
+  "warningTemporary": {
+    "message": "Temporary URL: it may expire or stop working."
+  },
+  "warningLogin": {
+    "message": "It may need you to be logged in: there was a 401/403 response."
+  },
+  "warningCookies": {
+    "message": "It may need you to be logged in: cookies are involved."
+  }
+}

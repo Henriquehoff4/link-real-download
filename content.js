@@ -10,7 +10,8 @@
   const ABSOLUTE_URL = /(?:blob:)?https?:\/\/[^\s"'`<>\\)]+/g;
   const QUOTED_FILE = new RegExp(`["'\`]([^\\s"'\`<>]+\\.(?:${FILE_EXT_SOURCE})(?:\\?[^\\s"'\`<>]*)?)["'\`]`, 'gi');
   const URL_ATTRIBUTE = /url|href|link|download|file|src|path/i;
-  const KIND_LABELS = { file: 'Arquivo', navigation: 'Navegação', api: 'API' };
+  const KIND_LABELS = { file: 'kindFile', navigation: 'kindNavigation', api: 'kindApi' };
+  const t = (key, value) => chrome.i18n.getMessage(key, value === undefined ? undefined : String(value));
 
   const CSS = `
     :host {
@@ -263,7 +264,7 @@
     heartbeat = setInterval(() => send({ type: 'ping' }), HEARTBEAT_MS);
     const current = getUi();
     if (window === window.top) {
-      current.hint = h('div', { className: 'hint', textContent: 'Clique no botão de download. ESC cancela.' });
+      current.hint = h('div', { className: 'hint', textContent: t('selectHint') });
       current.root.append(current.hint);
     }
   };
@@ -371,7 +372,7 @@
     panel = h('section', { className: 'panel', role: 'dialog', tabIndex: -1, 'aria-label': title },
       h('header', {},
         h('h2', { textContent: title }),
-        h('button', { className: 'close', type: 'button', textContent: '×', 'aria-label': 'Fechar', onclick: onClose })
+        h('button', { className: 'close', type: 'button', textContent: '×', 'aria-label': t('close'), onclick: onClose })
       ),
       h('div', { className: 'body' }, ...content)
     );
@@ -386,11 +387,11 @@
   const showMonitoring = seconds => {
     const bar = h('div', { className: 'bar' });
     bar.style.animationDuration = `${seconds}s`;
-    mountPanel('Analisando o download', () => {
+    mountPanel(t('analyzing'), () => {
       removePanel();
       send({ type: 'cancel' });
     },
-      h('p', { className: 'muted', role: 'status', textContent: `Monitorando esta aba por ${seconds} segundos…` }),
+      h('p', { className: 'muted', role: 'status', textContent: t('watchingTab', seconds) }),
       h('div', { className: 'track' }, bar)
     );
   };
@@ -413,11 +414,12 @@
     if (!bytes) return '';
     const units = ['B', 'KB', 'MB', 'GB', 'TB'];
     const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-    return `${(bytes / 1024 ** index).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} ${units[index]}`;
+    return `${(bytes / 1024 ** index).toLocaleString(chrome.i18n.getUILanguage(), { maximumFractionDigits: 1 })} ${units[index]}`;
   };
 
   const renderCard = (candidate, isFirst, live) => {
-    const redirected = candidate.chain.length > 1;
+    const redirects = candidate.chain.length - 1;
+    const redirected = redirects > 0;
     const truncated = candidate.url.endsWith('…');
     const canOpen = /^(?:https?|blob):/.test(candidate.url) && !truncated;
     const meta = [
@@ -430,30 +432,30 @@
     const copyButton = h('button', {
       type: 'button',
       className: isFirst && candidate.kind === 'file' ? 'primary' : '',
-      textContent: 'Copiar link',
+      textContent: t('copyLink'),
       disabled: truncated
     });
     copyButton.addEventListener('click', async () => {
       const copied = await copyText(candidate.url);
       copyButton.focus();
-      const text = copied ? 'Copiado' : 'Falha ao copiar';
+      const text = t(copied ? 'copied' : 'copyFailed');
       copyButton.textContent = text;
       live.textContent = text;
       setTimeout(() => {
-        copyButton.textContent = 'Copiar link';
+        copyButton.textContent = t('copyLink');
       }, 1500);
     });
 
-    const openButton = h('button', { type: 'button', textContent: 'Abrir link', disabled: !canOpen });
+    const openButton = h('button', { type: 'button', textContent: t('openLink'), disabled: !canOpen });
     openButton.addEventListener('click', () => window.open(candidate.url, '_blank', 'noopener,noreferrer'));
 
     return h('article', { className: 'card' },
       h('div', { className: 'title' },
-        h('span', { className: `tag ${candidate.kind}`, textContent: KIND_LABELS[candidate.kind] }),
+        h('span', { className: `tag ${candidate.kind}`, textContent: t(KIND_LABELS[candidate.kind]) }),
         h('span', { className: 'name', title: candidate.filename, textContent: candidate.filename })
       ),
       h('div', { className: `url${redirected ? ' final' : ''}` },
-        redirected ? h('span', { className: 'label', textContent: 'URL final' }) : null,
+        redirected ? h('span', { className: 'label', textContent: t('finalUrl') }) : null,
         candidate.url
       ),
       meta ? h('p', { className: 'meta', textContent: meta }) : null,
@@ -462,7 +464,7 @@
         : null,
       redirected
         ? h('details', {},
-            h('summary', { textContent: `${candidate.chain.length - 1} redirecionamento(s)` }),
+            h('summary', { textContent: redirects === 1 ? t('redirectsOne') : t('redirectsMany', redirects) }),
             h('ol', {}, ...candidate.chain.map(url => h('li', { textContent: url })))
           )
         : null,
@@ -474,8 +476,8 @@
     if (!panel) previousFocus = document.activeElement;
     const live = h('div', { className: 'live', 'aria-live': 'polite' });
     const count = candidates.length;
-    const title = count === 1 ? '1 link encontrado' : `${count} links encontrados`;
-    mountPanel(count ? title : 'Nenhum link encontrado', removePanel,
+    const title = count === 1 ? t('linksOne') : t('linksMany', count);
+    mountPanel(count ? title : t('linksNone'), removePanel,
       notice ? h('p', { className: 'notice', textContent: notice }) : null,
       ...candidates.map((candidate, index) => renderCard(candidate, index === 0, live)),
       live

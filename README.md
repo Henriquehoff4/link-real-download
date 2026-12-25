@@ -1,25 +1,42 @@
 # Link Real de Download
 
-Extensão para Chrome e Edge (Manifest V3) que descobre o link real do arquivo por trás de um botão de download.
+[![CI](https://github.com/Henriquehoff4/link-real-download/actions/workflows/ci.yml/badge.svg)](https://github.com/Henriquehoff4/link-real-download/actions/workflows/ci.yml)
 
-![Janela da extensão, com o botão Selecionar download](docs/screenshots/popup.png)
+[Português](README.pt-BR.md)
 
-## Como usar
+A Chrome and Edge extension (Manifest V3) that finds the real file address behind a download button. The name means "real download link".
 
-1. Abra `chrome://extensions` e ative o modo do desenvolvedor.
-2. Clique em "Carregar sem compactação" e escolha esta pasta.
-3. Abra a página com o botão, clique no ícone da extensão e em "Selecionar download".
-4. Clique no botão de download da página. A extensão mostra os endereços de arquivo observados logo após o clique.
+The extension is in English and Brazilian Portuguese, and follows the language of the browser. In English it is called "Real Download Link".
 
-## Permissões
+![Extension popup, with the "Select download" button](docs/screenshots/en/popup.png)
 
-- `activeTab` e `scripting`: injetar o leitor de cliques na aba em que você acionou a extensão.
-- `webRequest`: observar as requisições feitas logo após o clique, para achar o endereço do arquivo.
-- `downloads`: identificar downloads iniciados pelo navegador.
-- `host_permissions: <all_urls>`: o botão pode estar em qualquer site.
+## Install
 
-Nada é enviado para fora do navegador. Os endereços capturados ficam em memória e são descartados com a sessão.
+The extension is not in the Chrome Web Store, so you load it by hand:
 
-## Licença
+1. Download this repository (**Code**, then **Download ZIP**) and extract it.
+2. Open `chrome://extensions` (or `edge://extensions`) and turn on developer mode.
+3. Choose "Load unpacked" and select the extracted folder.
 
-MIT. Veja `LICENSE`.
+## How to use it
+
+1. Open the page that has the download button.
+2. Click the extension icon and then "Select download".
+3. Click the page's own download button. The extension lists the file addresses it saw right after your click.
+
+## Permissions
+
+- `activeTab` and `scripting`: add the click reader to the tab where you started the extension.
+- `webRequest`: watch the requests made right after the click, to find the file address.
+- `downloads`: notice downloads started by the browser.
+- `host_permissions: <all_urls>`: the button can be on any site.
+
+Nothing leaves your browser. The addresses it captures stay in memory and are dropped with the session.
+
+## Contributing
+
+Issues and pull requests are welcome, in English or Portuguese. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

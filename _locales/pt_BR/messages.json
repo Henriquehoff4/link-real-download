@@ -1,0 +1,132 @@
+{
+  "languageTag": {
+    "message": "pt-BR",
+    "description": "Language of these texts, for screen readers."
+  },
+  "extensionName": {
+    "message": "Link Real de Download"
+  },
+  "extensionDescription": {
+    "message": "Descobre o link real do arquivo associado a um botão de download."
+  },
+  "popupHelp": {
+    "message": "Clique abaixo e depois no botão de download da página."
+  },
+  "selectDownload": {
+    "message": "Selecionar download"
+  },
+  "pageNotSupported": {
+    "message": "Não é possível usar a extensão nesta página."
+  },
+  "selectHint": {
+    "message": "Clique no botão de download. ESC cancela."
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "analyzing": {
+    "message": "Analisando o download"
+  },
+  "watchingTab": {
+    "message": "Monitorando esta aba por $SECONDS$ segundos…",
+    "placeholders": {
+      "seconds": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "kindFile": {
+    "message": "Arquivo"
+  },
+  "kindNavigation": {
+    "message": "Navegação"
+  },
+  "kindApi": {
+    "message": "API"
+  },
+  "copyLink": {
+    "message": "Copiar link"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "copyFailed": {
+    "message": "Falha ao copiar"
+  },
+  "openLink": {
+    "message": "Abrir link"
+  },
+  "finalUrl": {
+    "message": "URL final"
+  },
+  "redirectsOne": {
+    "message": "1 redirecionamento"
+  },
+  "redirectsMany": {
+    "message": "$COUNT$ redirecionamentos",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "linksNone": {
+    "message": "Nenhum link encontrado"
+  },
+  "linksOne": {
+    "message": "1 link encontrado"
+  },
+  "linksMany": {
+    "message": "$COUNT$ links encontrados",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "noFileLink": {
+    "message": "Nenhum link direto de arquivo encontrado."
+  },
+  "sourceNetwork": {
+    "message": "Rede"
+  },
+  "sourceDownload": {
+    "message": "Download"
+  },
+  "sourceElement": {
+    "message": "Elemento ($ATTRIBUTE$)",
+    "placeholders": {
+      "attribute": {
+        "content": "$1",
+        "example": "href"
+      }
+    }
+  },
+  "fileInMemory": {
+    "message": "Arquivo em memória"
+  },
+  "embeddedContent": {
+    "message": "Conteúdo embutido"
+  },
+  "warningBlob": {
+    "message": "Link blob: só existe nesta página e enquanto ela estiver aberta."
+  },
+  "warningDataLong": {
+    "message": "Conteúdo data: muito longo, exibido incompleto."
+  },
+  "warningData": {
+    "message": "Link data: o conteúdo está embutido na URL, não há arquivo em servidor."
+  },
+  "warningTemporary": {
+    "message": "URL temporária: pode expirar ou parar de funcionar."
+  },
+  "warningLogin": {
+    "message": "Pode depender de sessão/login: houve resposta 401/403."
+  },
+  "warningCookies": {
+    "message": "Pode depender de sessão/login: cookies envolvidos."
+  }
+}
